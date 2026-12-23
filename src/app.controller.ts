@@ -9,4 +9,23 @@ export class AppController {
   getHello(): string {
     return this.appService.getHello();
   }
+
+  @Get('hello')
+  getHello2(): {
+    message: string;
+    status: string;
+    data: {
+      name: string;
+      age: number;
+    };
+  } {
+    return {
+      message: 'Hello World',
+      status: 'success',
+      data: {
+        name: 'John Doe',
+        age: 20,
+      },
+    };
+  }
 }
